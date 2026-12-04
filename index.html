@@ -4219,8 +4219,18 @@ assign art = '/assets/images/Redesign/' | relative_url %}
           try { localStorage.setItem("mode", mode); } catch (_) {}
           showMode();
         };
-        if (document.startViewTransition && !still) await document.startViewTransition(apply).finished.catch(() => {});
-        else apply();
+        if (document.startViewTransition && !still) {
+          // The fade is a still snapshot of the screen, so hold the scroll until it ends; otherwise the page slides under it.
+          const hold = (e) => e.preventDefault();
+          const keys = (e) => ["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key) && e.preventDefault();
+          addEventListener("wheel", hold, { passive: false });
+          addEventListener("touchmove", hold, { passive: false });
+          addEventListener("keydown", keys);
+          await document.startViewTransition(apply).finished.catch(() => {});
+          removeEventListener("wheel", hold);
+          removeEventListener("touchmove", hold);
+          removeEventListener("keydown", keys);
+        } else apply();
         switching = false;
       });
 
