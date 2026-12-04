@@ -2173,8 +2173,10 @@ assign art = '/assets/images/Redesign/' | relative_url %}
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        min-height: 40px;
-        padding: 6px 14px 6px 10px;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        padding: 0;
         border: 2px solid var(--ink);
         border-radius: 999px;
         background: transparent;
@@ -3455,7 +3457,7 @@ assign art = '/assets/images/Redesign/' | relative_url %}
         <h2 class="pdf-dialog__title" id="pdfTitle"></h2>
         <div class="pdf-dialog__tabs" id="pdfTabs" role="tablist" aria-label="Resume version" hidden></div>
         <a class="pdf-dialog__open" id="pdfOpen" href="#" target="_blank" rel="noopener" aria-label="Open in new tab" title="Open in new tab">{% include icon.html name="arrow-up-right" %}</a>
-        <button class="pdf-dialog__close" type="button" aria-label="Close">{% include icon.html name="x" %}Close</button>
+        <button class="pdf-dialog__close" type="button" aria-label="Close" title="Close">{% include icon.html name="x" %}</button>
       </div>
       <iframe class="pdf-dialog__frame" id="pdfFrame" title="PDF viewer"></iframe>
     </dialog>
