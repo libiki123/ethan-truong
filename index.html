@@ -2207,6 +2207,44 @@ assign art = '/assets/images/Redesign/' | relative_url %}
       .pdf-dialog__close {
         margin-left: auto; /* pushes Close to the right edge */
       }
+      /* Version tabs (only for buttons with data-tabs, e.g. the two resumes) */
+      .pdf-dialog__tabs {
+        display: flex;
+        gap: 4px;
+        padding: 3px;
+        border-radius: 999px;
+        background: var(--surface-sunk);
+      }
+      .pdf-dialog__tabs[hidden] {
+        display: none;
+      }
+      .pdf-dialog__tab {
+        min-height: 34px;
+        padding: 6px 14px;
+        border: 0;
+        border-radius: 999px;
+        background: transparent;
+        color: var(--ink);
+        font: 600 var(--step--1) / 1 "Work Sans", system-ui, sans-serif;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .pdf-dialog__tab[aria-selected="true"] {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      @media (max-width: 560px) {
+        .pdf-dialog__bar {
+          flex-wrap: wrap;
+        }
+        .pdf-dialog__tabs {
+          order: 3;
+          width: 100%;
+        }
+        .pdf-dialog__tab {
+          flex: 1;
+        }
+      }
       .pdf-dialog__frame {
         flex: 1;
         width: 100%;
@@ -3377,7 +3415,7 @@ assign art = '/assets/images/Redesign/' | relative_url %}
               <h2 id="resumeTitle">Where I've worked</h2>
             </div>
             <div class="sec-head__actions">
-              <button class="b-btn b-btn--ghost" type="button" data-pdf="{{ '/assets/docs/ethan-truong-resume.pdf' | relative_url }}" data-title="Full Resume">{% include icon.html name="file-text" %}Full resume</button>
+              <button class="b-btn b-btn--ghost" type="button" data-pdf="{{ '/assets/docs/ethan-truong-resume-game-designer.pdf' | relative_url }}" data-title="Full Resume" data-tabs="Game Designer|{{ '/assets/docs/ethan-truong-resume-game-designer.pdf' | relative_url }};Unity Developer|{{ '/assets/docs/ethan-truong-resume-unity-developer.pdf' | relative_url }}">{% include icon.html name="file-text" %}Full resume</button>
               <button class="b-btn b-btn--ghost" type="button" data-pdf="{{ '/assets/docs/ethan-truong-transcript.pdf' | relative_url }}" data-title="Transcript">{% include icon.html name="graduation-cap" %}Transcript</button>
             </div>
           </header>
@@ -3415,6 +3453,7 @@ assign art = '/assets/images/Redesign/' | relative_url %}
     <dialog class="pdf-dialog" id="pdfDialog" aria-labelledby="pdfTitle">
       <div class="pdf-dialog__bar">
         <h2 class="pdf-dialog__title" id="pdfTitle"></h2>
+        <div class="pdf-dialog__tabs" id="pdfTabs" role="tablist" aria-label="Resume version" hidden></div>
         <a class="pdf-dialog__open" id="pdfOpen" href="#" target="_blank" rel="noopener" aria-label="Open in new tab" title="Open in new tab">{% include icon.html name="arrow-up-right" %}</a>
         <button class="pdf-dialog__close" type="button" aria-label="Close">{% include icon.html name="x" %}Close</button>
       </div>
@@ -4461,9 +4500,30 @@ assign art = '/assets/images/Redesign/' | relative_url %}
         const frame = document.getElementById("pdfFrame");
         document.querySelectorAll("[data-pdf]").forEach((b) =>
           b.addEventListener("click", () => {
-            frame.src = b.dataset.pdf;
+            const show = (url) => {
+              frame.src = url;
+              document.getElementById("pdfOpen").href = url;
+            };
+            show(b.dataset.pdf);
             document.getElementById("pdfTitle").textContent = b.dataset.title;
-            document.getElementById("pdfOpen").href = b.dataset.pdf;
+            // data-tabs="Label|url;Label|url" adds one tab per version
+            const tabs = document.getElementById("pdfTabs");
+            tabs.replaceChildren();
+            tabs.hidden = !b.dataset.tabs;
+            (b.dataset.tabs || "").split(";").filter(Boolean).forEach((entry, i) => {
+              const [label, url] = entry.split("|");
+              const t = document.createElement("button");
+              t.type = "button";
+              t.className = "pdf-dialog__tab";
+              t.setAttribute("role", "tab");
+              t.setAttribute("aria-selected", String(i === 0));
+              t.textContent = label;
+              t.addEventListener("click", () => {
+                tabs.querySelectorAll("[role=tab]").forEach((o) => o.setAttribute("aria-selected", String(o === t)));
+                show(url);
+              });
+              tabs.append(t);
+            });
             dlg.showModal();
           }),
         );
