@@ -2769,9 +2769,9 @@ assign art = '/assets/images/Redesign/' | relative_url %}
       }
       html[data-mode="night"] {
         color-scheme: dark;
-        --paper: #3a2a20; /* soft evening brown */
-        --night-page: #3a2a20; /* = --paper; .hero pins --paper back to cream, so the hero reads this one */
-        --paper-2: #443226;
+        --paper: #7a5a44; /* light evening brown */
+        --night-page: #7a5a44; /* = --paper; .hero pins --paper back to cream, so the hero reads this one */
+        --paper-2: #846350;
         --ink: #fcf1df;
         --ink-soft: #ead8bf;
         --accent: #ffa04a;
@@ -2912,6 +2912,37 @@ assign art = '/assets/images/Redesign/' | relative_url %}
       html[data-mode="night"] .d-tile__genre,
       html[data-mode="night"] .p-card__genre {
         color: #f0ad78;
+      }
+      /* Cards keep their morning (cream) look at night: the morning tokens come back inside them, and the night tag/genre tweaks are undone */
+      html[data-mode="night"] :is(.d-tile, .p-card) {
+        color-scheme: light;
+        --ink: #3b2414;
+        --ink-soft: #7a5a42;
+        --accent: #e8741c;
+        --line: #d9bf9c;
+        --surface: #fff8ea;
+        --surface-top: #fff8ea;
+        --surface-sunk: #f6e6c8;
+        --border: #e3cfa8;
+        --border-strong: #c9ae82;
+        --ink-muted: #6b5240;
+        --fox: #e8741c;
+        --accent-ink: #a8480a;
+        --leaf: #3f5a2e;
+        --dusk: #2f5d6b;
+        --ring: #a8794a;
+        color: var(--ink);
+      }
+      html[data-mode="night"] :is(.d-tile, .p-card) .chip--plain {
+        background: #d3e0e4;
+        color: #2b4a55;
+      }
+      html[data-mode="night"] :is(.d-tile, .p-card) .chip[data-tag] {
+        background: hsl(var(--h, 25) 85% 88%);
+        color: hsl(var(--h, 25) 70% 22%);
+      }
+      html[data-mode="night"] :is(.d-tile__genre, .p-card__genre) {
+        color: #d08a4e;
       }
       html[data-mode="night"] .pdf-dialog::backdrop,
       html[data-mode="night"] .proj-dialog::backdrop {
